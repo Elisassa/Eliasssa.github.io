@@ -36,17 +36,15 @@ check-in rules, and sends the appropriate email or update.
 ### Why I used concurrency
 
 The confirmation email waits for the supervisor to select **Yes** or
-**No**.
-
-By default, `Apply to each` processes records one by one. If one
-supervisor did not respond, the records behind it would not continue.
+**No**. By default, `Apply to each` processes records one by one, so one
+unanswered email would block all the records behind it.
 
 I enabled concurrency inside the loop so one delayed response would not
-block the remaining confirmation emails.
+block the remaining confirmation emails. Trigger concurrency stays off so
+the daily flow can still run while an earlier response is pending.
 
-Trigger concurrency stays off so the daily flow can still run while an
-earlier response is pending. A separate workflow could handle responses,
-but for the current workload that would add more complexity than needed.
+A separate workflow could handle responses, but for the current workload
+that would add more complexity than needed.
 
 
 > 📚 **Recommended reading:**
@@ -55,36 +53,28 @@ but for the current workload that would add more complexity than needed.
 > This article helped me understand Apply to each concurrency and the
 > trade-offs of parallel processing.
 
-
-
 ### Managing long-running runs
 
 The confirmation action waits for the supervisor to select **Yes** or
-**No**, so a flow run may remain active until a response is received.
-
-I set a timeout for the action and used **Configure run after** to handle
+**No**, so a flow run may remain active until a response is received. I
+set a timeout for the action and used **Configure run after** to handle
 each outcome:
 
 - **Yes:** update the SharePoint record in a single action
 - **No:** leave the check-in unconfirmed
 - **Timeout or failure:** notify the workflow owner for follow-up
 
-The notification identifies the related record, making it easier to
-follow up when no response is received.
-
-It also helps show where additional guidance or follow-up may be needed
-as users adopt the new process.
+The notification identifies the related record, so I can follow up right
+away. Over time, it also shows where supervisors may need extra guidance
+as they adopt the new process.
 
 ### Supporting adoption and handover
 
 Supervisors only need to keep the check-in dates current and respond to
-the confirmation email.
-
-I created a user guide explaining these steps and handover notes covering
-the workflow logic, monitoring, and common issues.
-
-This makes the process easier to use and allows someone else to maintain
-it in the future.
+the confirmation email. To support this, I wrote a user guide for
+supervisors, plus handover notes covering the workflow logic, monitoring,
+and common issues, so someone else can maintain the process in the
+future.
 
 
 
