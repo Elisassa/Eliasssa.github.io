@@ -64,26 +64,17 @@ each outcome:
 - **No:** leave the check-in unconfirmed
 - **Timeout or failure:** notify the workflow owner for follow-up
 
-The notification identifies the related record, so I can follow up right
-away. Over time, it also shows where supervisors may need extra guidance
-as they adopt the new process.
-
-### Supporting adoption and handover
-
-Supervisors only need to keep the check-in dates current and respond to
-the confirmation email. To support this, I wrote a user guide for
-supervisors, plus handover notes covering the workflow logic, monitoring,
-and common issues, so someone else can maintain the process in the
-future.
+The notification identifies the related record, making follow-up easier
+and showing where additional guidance may be needed.
 
 
 
 ## Takeaway
 
-Because the process depends on someone responding, I had to think
-carefully about delays, timeouts, and what should happen when no response
-comes back.
+The hardest part was not building the individual actions. It was bringing
+the requirements together and deciding how the workflow should behave
+when a response was delayed, missed, or never came back.
 
-This project reminded me that a good workflow does not need to be
-complicated. It needs to work reliably, fit the organization using it,
-and be easy for someone else to maintain.
+I learned that a good workflow is not the one that automates the most. It
+needs to fit how people actually work, be easy to understand, and remain
+manageable after handover.
