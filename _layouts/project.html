@@ -10,7 +10,7 @@ layout: default
 
   {% if page.stack or page.role or page.timeline %}
   <dl class="fact-strip">
-    {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+    {% if page.project_type %}<div><dt>Project type</dt><dd>{{ page.project_type }}</dd></div>{% endif %}
     {% if page.timeline %}<div><dt>Timeline</dt><dd>{{ page.timeline }}</dd></div>{% endif %}
     {% if page.stack %}<div><dt>Built with</dt><dd>{{ page.stack | join: " · " }}</dd></div>{% endif %}
   </dl>
