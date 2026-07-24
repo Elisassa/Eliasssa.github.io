@@ -6,9 +6,6 @@ project_type: Nonprofit automation
 timeline: June 2026
 ---
 
-*Some names, timing rules, and internal details have been simplified to
-protect the organization's privacy.*
-
 ## The problem
 
 Supervisors manually tracked volunteer check-in dates, sent follow-ups,
@@ -37,7 +34,7 @@ updates the relevant SharePoint dates automatically.
 
 ## Workflow architecture
 
-![Volunteer check-in workflow architecture](/assets/images/volunteer-checkin-architecture.svg)
+![Volunteer check-in workflow architecture](/assets/images/Volunteer checkin architecture.png)
 
 The flow runs on a schedule, reads the current records, evaluates the
 check-in rules, and sends the appropriate email or update.
@@ -59,9 +56,6 @@ Trigger concurrency stays off so the daily flow can still run while an
 earlier response is pending. A separate workflow could handle responses,
 but for the current workload that would add more complexity than needed.
 
-Matthew Devaney's
-[article on Apply to each concurrency](https://www.matthewdevaney.com/power-automate-apply-to-each-loops-20x-faster/)
-also helped me understand the trade-offs of parallel processing.
 
 Matthew Devaney's [article about Apply to each concurrency](https://www.matthewdevaney.com/power-automate-apply-to-each-loops-20x-faster/)
 helped me better understand parallel processing and its trade-offs,
@@ -98,7 +92,7 @@ the workflow logic, monitoring, and common issues.
 This makes the process easier to use and allows someone else to maintain
 it in the future.
 
-## Takeaway
+
 
 ## Takeaway
 
