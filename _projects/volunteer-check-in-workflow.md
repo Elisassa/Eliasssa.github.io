@@ -50,7 +50,7 @@ but for the current workload that would add more complexity than needed.
 
 
 > 📚 **Recommended reading:**
-> [Power Automate Apply to Each Loops 20x Faster](https://www.matthewdevaney.com/power-automate-apply-to-each-loops-20x-faster/)
+> [ Power Automate Apply to Each Loops 20x Faster](https://www.matthewdevaney.com/power-automate-apply-to-each-loops-20x-faster/) by Matthew Devaney
 >
 > This article helped me understand Apply to each concurrency and the
 > trade-offs of parallel processing.
