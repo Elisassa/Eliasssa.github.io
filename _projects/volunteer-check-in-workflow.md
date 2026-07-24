@@ -20,17 +20,9 @@ simple for supervisors to use and for the organization to maintain.
 
 ## What I built
 
-I built a scheduled Power Automate workflow that reads volunteer records
-from SharePoint and determines which action is needed:
-
-- Upcoming check-in reminder
-- Missing-date reminder
-- Overdue follow-up
-- Longer-term escalation
-- Post-meeting confirmation email
-
-When a supervisor confirms that a check-in was completed, the workflow
-updates the relevant SharePoint dates automatically.
+I built a scheduled Power Automate workflow that checks volunteer records
+in SharePoint, sends the appropriate follow-up, and updates confirmed
+check-ins automatically.
 
 ## Workflow architecture
 
@@ -57,9 +49,11 @@ earlier response is pending. A separate workflow could handle responses,
 but for the current workload that would add more complexity than needed.
 
 
-Matthew Devaney's [article about Apply to each concurrency](https://www.matthewdevaney.com/power-automate-apply-to-each-loops-20x-faster/)
-helped me better understand parallel processing and its trade-offs,
-including connector throttling, completion order, and shared variables.
+> 📚 **Recommended reading:**
+> [Power Automate Apply to Each Loops 20x Faster](https://www.matthewdevaney.com/power-automate-apply-to-each-loops-20x-faster/)
+>
+> This article helped me understand Apply to each concurrency and the
+> trade-offs of parallel processing.
 
 
 
