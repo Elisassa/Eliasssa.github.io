@@ -77,22 +77,32 @@ To humans, they both look like nothing. To Power Automate, they are completely d
 ---
 
 ## 3. 📬 "Something failed" may tell you almost nothing
-
+ 
 A stakeholder received an email with the subject:
-
+ 
 ```
 Sending reminder: Something failed
 ```
-
+ 
 That was nearly all the information it contained. No flow name. No failed action. No error ID. No useful link.
-
+ 
+This wasn't a custom notification someone forgot to fill in. It was a system-generated email from Power Automate, and that was everything the system chose to say.
+ 
 I checked the flow I was working on. Every run was green.
-
-So I started thinking about what else might still be running in the background. In my case, there was an older flow that had once been connected to a SharePoint list that was later removed, which made it the most likely source of the notification.
-
-I never fully confirmed it. The email was too vague for that. But it taught me not to check only the newest version of a flow: old copies, deleted lists, and broken connections are all worth a look.
-
+ 
+So with nothing in the email to go on, I started thinking about what else might still be running in the background. In my case, there was an older flow that had once been connected to a SharePoint list that was later removed, which made it the most likely source of the notification.
+ 
+I never fully confirmed it. The email was too vague for that. So I did the next best thing: turned the old flow off, double-checked the new flow's run history (all clear), and asked the stakeholder to keep an eye out for any further messages.
+ 
+The answer so far: none. Not exactly proof, but I'll take it as a quiet yes.
+ 
+And apparently I'm not alone. There's a [community thread](https://community.powerplatform.com/forums/thread/details/?threadid=395efeeb-32ab-f011-bbd3-000d3a1ecba3) about this exact "Sending reminder: Something failed" email, where even experienced Power Automate users couldn't trace where it was coming from.
+ 
+Not a glamorous ending. But it taught me two things. An automatic failure email may give you almost nothing to trace. And when that happens, don't check only the newest version of a flow: old copies, deleted lists, and broken connections are all worth a look.
+ 
 Sometimes the error message doesn't tell you what failed. It only tells you that something, somewhere, still exists.
+ 
+---
 
 ---
 
